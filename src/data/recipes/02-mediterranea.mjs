@@ -15,7 +15,9 @@ export default [
   ],
   tools: ['Procesador de alimentos'], tech: ['Triturado', 'Emulsión'], all: ['Sésamo'],
   notes: 'Para una textura aún más fina, pela los garbanzos frotándolos bajo agua.',
-  storage: 'Refrigerado 5 días en recipiente cerrado, con un chorrito de aceite por encima.', tags: ['vegano', 'untable'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigerado 5 días en recipiente cerrado, con un chorrito de aceite por encima.', tags: ['vegano', 'untable'],
+  src: [{ n: 'King Arthur Baking — A Simple Hummus Recipe', u: 'https://www.kingarthurbaking.com/recipes/a-simple-hummus-recipe' }, { n: 'Wikibooks Cookbook — Hummus (Greek)', u: 'https://en.wikibooks.org/wiki/Cookbook:Hummus_(Greek)' }],
+  ver: true, vnote: 'Garbanzos (≈425 g de lata), aceite y orden del método (triturar primero tahini y limón, luego los garbanzos con líquido) confirmados con King Arthur y Wikibooks; las proporciones exactas de tahini y limón varían mucho entre fuentes (Wikibooks usa 1:1) y aquí son una elección propia.',
 },
 {
   id: 'tabule', title: 'Tabulé', cat: 'Mediterránea', region: 'Líbano',

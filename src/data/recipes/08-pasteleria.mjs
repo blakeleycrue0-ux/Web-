@@ -1,4 +1,6 @@
 const CL = { n: 'Práctica pastelera clásica', note: 'Formulación de referencia; proporciones, tiempos y temperaturas redactados de nuevo.' }
+const RAG = (slug, name) => ({ n: `Real Academia de Gastronomía — ${name}`, u: `https://realacademiadegastronomia.com/recetas/${slug}/` })
+const SPAIN = (slug, name) => ({ n: `Spain.info — ${name}`, u: `https://www.spain.info/en/recipe/${slug}/` })
 const NV = 'Cantidades, tiempos y temperaturas redactados desde la práctica pastelera clásica; pendientes de contrastar con una fuente externa citable.'
 
 export default [
@@ -6,19 +8,21 @@ export default [
   id: 'brazo-de-gitano', title: 'Brazo de gitano', cat: 'Pastelería', region: 'España',
   desc: 'Bizcocho genovés fino enrollado con crema pastelera y espolvoreado de azúcar glas.',
   diff: 3, serv: 8, prep: 40, cook: 12, rest: 120,
-  ing: ['# Bizcocho', '4 ud|Huevos|a temperatura ambiente', '100 g|Azúcar', '100 g|Harina de trigo|tamizada', '1 pizca|Sal', '# Crema pastelera', '500 ml|Leche entera', '4 ud|Yemas de huevo', '100 g|Azúcar', '40 g|Maicena', '1 ud|Vaina de vainilla|o 1 cdta de extracto', '1 ud|Limón|solo la piel', '# Acabado', '30 g|Azúcar glas'],
+  ing: ['# Bizcocho', '4 ud|Huevos|a temperatura ambiente', '100 g|Azúcar', '100 g|Harina de trigo|tamizada', '1 pizca|Sal', '# Crema pastelera', '500 ml|Leche entera', '6 ud|Yemas de huevo', '100 g|Azúcar', '50 g|Maicena', '1 ud|Vaina de vainilla|o 1 cdta de extracto', '1 ud|Limón|solo la piel', '# Acabado', '30 g|Azúcar glas'],
   steps: [
     'Crema|Calienta la leche con la vainilla y la piel de limón. Bate yemas, azúcar y maicena; vierte la leche caliente, vuelve al fuego y cuece 3 minutos sin dejar de batir hasta que espese.|8',
     'Enfriar la crema|Cubre con film en contacto y refrigera mínimo 2 horas.|120',
     'Montar los huevos|Bate huevos y azúcar al baño maría hasta 40 °C, retira y sigue batiendo 8-10 minutos hasta triplicar el volumen y formar cinta.|10',
     'Harina|Incorpora la harina tamizada con la sal en dos veces con movimientos envolventes.',
-    'Hornear|Extiende sobre una bandeja forrada de papel (30 × 40 cm) y hornea a 200 °C 8-10 minutos hasta que dore ligeramente.|9|200',
+    'Hornear|Extiende sobre una bandeja forrada de papel (30 × 40 cm) y hornea a 180 °C unos 12 minutos hasta que dore ligeramente.|12|180',
     'Enrollar|Vuelca el bizcocho sobre un paño húmedo con azúcar, retira el papel y enróllalo caliente con el paño; deja enfriar.|15',
     'Rellenar|Desenrolla, extiende la crema y vuelve a enrollar sin el paño. Refrigera 1 hora y espolvorea con azúcar glas.',
   ],
   tools: ['Bandeja de horno', 'Papel de horno', 'Varillas eléctricas', 'Paño de cocina'], tech: ['Montado de huevos', 'Crema pastelera', 'Enrollado'], all: ['Gluten', 'Huevo', 'Lácteos'],
   notes: 'Enrollar el bizcocho caliente evita que se agriete al rellenarlo.',
-  storage: 'Refrigerado 3 días.', tags: ['bizcocho', 'clásico'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigerado 3 días.', tags: ['bizcocho', 'clásico'],
+  src: [{ n: 'Real Academia de Gastronomía — Brazo relleno de crema pastelera', u: 'https://realacademiadegastronomia.com/recetas/brazo-relleno-de-crema-pastelera/' }, { n: 'Spain.info — Brazo de gitano', u: 'https://www.spain.info/en/recipe/brazo-gitano/' }],
+  ver: true, vnote: 'Crema pastelera (500 g de leche, 6 yemas, 50 g de maicena, 100 g de azúcar) y horno a 180 °C unos 12 min de la RAG, que usa 3 huevos para el bizcocho; aquí 4 huevos para una bandeja de 30 × 40 cm.',
 },
 {
   id: 'bizcocho-de-yogur', title: 'Bizcocho de yogur', cat: 'Pastelería', region: 'España',
@@ -56,17 +60,19 @@ export default [
   id: 'flan-de-huevo', title: 'Flan de huevo', cat: 'Pastelería', region: 'España',
   desc: 'Flan clásico con caramelo, cocido al baño maría suave para que quede sedoso y sin burbujas.',
   diff: 2, serv: 6, prep: 20, cook: 50, rest: 360,
-  ing: ['# Caramelo', '100 g|Azúcar', '30 ml|Agua', '# Flan', '500 ml|Leche entera', '4 ud|Huevos', '80 g|Azúcar', '1 cdta|Extracto de vainilla'],
+  ing: ['# Caramelo', '100 g|Azúcar', '30 ml|Agua', '# Flan', '500 ml|Leche entera', '1 ud|Huevo', '3 ud|Yemas de huevo', '75 g|Azúcar', '1 cdta|Extracto de vainilla'],
   steps: [
     'Caramelo|Calienta el azúcar con el agua sin remover hasta que alcance un tono ámbar; vierte en el molde y gira para cubrir el fondo.|6',
-    'Mezcla|Calienta la leche con vainilla. Bate suavemente huevos y azúcar sin hacer espuma; añade la leche templada y cuela.',
+    'Mezcla|Calienta la leche con vainilla. Bate suavemente huevo, yemas y azúcar sin hacer espuma; añade la leche templada y cuela.',
     'Baño maría|Vierte en el molde y colócalo en una bandeja con agua caliente hasta la mitad del molde.',
     'Hornear|Hornea a 150 °C 45-50 minutos; el centro debe temblar ligeramente.|48|150',
     'Enfriar|Enfría fuera del baño y refrigera 6 horas antes de desmoldar.|360',
   ],
   tools: ['Molde de flan', 'Bandeja honda', 'Colador'], tech: ['Caramelo', 'Baño maría'], all: ['Huevo', 'Lácteos'],
   notes: 'Si el flan tiene burbujas, la temperatura era demasiado alta o se batió con exceso.',
-  storage: 'Refrigerado 4 días.', tags: ['postre', 'clásico'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigerado 4 días.', tags: ['postre', 'clásico'],
+  src: [RAG('flan-de-huevo', 'Flan de huevo'), SPAIN('creme-caramel', 'Flan')],
+  ver: true, vnote: 'Proporciones (500 g de leche, 1 huevo + 3 yemas, 75 g de azúcar; caramelo de 100 g de azúcar y 2 cucharadas de agua), baño maría y comprobación con aguja de la RAG, que hornea a 180 °C unos 40 min; aquí se propone 150 °C y 45-50 min, más suave, como alternativa.',
 },
 {
   id: 'tarta-tatin', title: 'Tarta Tatin', cat: 'Pastelería', region: 'Francia',
@@ -130,7 +136,9 @@ export default [
   ],
   tools: ['Sartén honda', 'Espumadera'], tech: ['Infusión', 'Fritura'], all: ['Gluten', 'Huevo', 'Lácteos'],
   notes: 'El pan debe estar duro, o se deshará. Se puede hornear en vez de freír.',
-  storage: 'Mejor el mismo día.', tags: ['postre', 'cuaresma'], src: [CL], ver: false, vnote: NV,
+  storage: 'Mejor el mismo día.', tags: ['postre', 'cuaresma'],
+  src: [{ n: 'Real Academia de Gastronomía — Torrijas', u: 'https://realacademiadegastronomia.com/recetas/torrijas/' }, { n: 'Spain.info — Torrijas madrileñas', u: 'https://www.spain.info/en/recipe/torrijas-madrilenas/' }],
+  ver: true, vnote: 'Leche infusionada con canela y limón, pan de un día, rebozado en huevo, fritura abundante y azúcar con canela, según la RAG (1 l de leche, 75 g de azúcar, 3 huevos); cantidades escaladas.',
 },
 {
   id: 'tiramisu', title: 'Tiramisú', cat: 'Pastelería', region: 'Véneto',

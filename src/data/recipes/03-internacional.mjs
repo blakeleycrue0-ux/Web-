@@ -45,7 +45,9 @@ export default [
   ],
   tools: ['Cazuela de fondo grueso'], tech: ['Dorado', 'Sofrito', 'Guiso'], all: [],
   notes: 'Carne picada: cocínala siempre bien hecha (71 °C en el interior).',
-  storage: 'Refrigerado 4 días; congela bien.', tags: ['guiso', 'carne'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigerado 4 días; congela bien.', tags: ['guiso', 'carne'],
+  src: [CL, { n: 'USDA FSIS — Safe Minimum Internal Temperature Chart', u: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart' }],
+  ver: false, vnote: 'Las temperaturas internas de seguridad (aves 74 °C, carne picada 71 °C, cortes enteros de cerdo/ternera/cordero y pescado 63 °C con reposo) siguen la tabla de USDA FSIS; el resto de cantidades y tiempos NO está contrastado con una fuente citable.',
 },
 {
   id: 'pollo-tikka-masala', title: 'Pollo tikka masala', cat: 'Internacional', region: 'Reino Unido / Asia del Sur',
@@ -62,7 +64,9 @@ export default [
   ],
   tools: ['Bandeja de horno', 'Cazuela'], tech: ['Marinado', 'Asado', 'Salsa'], all: ['Lácteos'],
   notes: 'Los muslos quedan más jugosos que la pechuga.',
-  storage: 'Refrigerado 3 días; congela bien.', tags: ['pollo', 'curry'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigerado 3 días; congela bien.', tags: ['pollo', 'curry'],
+  src: [CL, { n: 'USDA FSIS — Safe Minimum Internal Temperature Chart', u: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart' }],
+  ver: false, vnote: 'Las temperaturas internas de seguridad (aves 74 °C, carne picada 71 °C, cortes enteros de cerdo/ternera/cordero y pescado 63 °C con reposo) siguen la tabla de USDA FSIS; el resto de cantidades y tiempos NO está contrastado con una fuente citable.',
 },
 {
   id: 'dal-tadka', title: 'Dal tadka', cat: 'Internacional', region: 'India',
@@ -144,7 +148,9 @@ export default [
   ],
   tools: ['Plancha o sartén de hierro', 'Espátula rígida'], tech: ['Plancha', 'Costra Maillard'], all: ['Gluten', 'Lácteos', 'Huevo', 'Mostaza'],
   notes: 'La carne picada debe cocinarse hasta los 71 °C: con tortitas finas se logra en pocos minutos.',
-  storage: 'Al momento.', tags: ['carne', 'americana'], src: [CL], ver: false, vnote: NV,
+  storage: 'Al momento.', tags: ['carne', 'americana'],
+  src: [CL, { n: 'USDA FSIS — Safe Minimum Internal Temperature Chart', u: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart' }],
+  ver: false, vnote: 'Las temperaturas internas de seguridad (aves 74 °C, carne picada 71 °C, cortes enteros de cerdo/ternera/cordero y pescado 63 °C con reposo) siguen la tabla de USDA FSIS; el resto de cantidades y tiempos NO está contrastado con una fuente citable.',
 },
 {
   id: 'curry-verde-tailandes', title: 'Curry verde tailandés de pollo', cat: 'Internacional', region: 'Tailandia',

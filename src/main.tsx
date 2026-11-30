@@ -7,6 +7,8 @@ import './styles/pages.css'
 import { App } from './App'
 import { hydrate } from './lib/store'
 
+if ('serviceWorker' in navigator && import.meta.env.PROD) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))
+
 hydrate().finally(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>,

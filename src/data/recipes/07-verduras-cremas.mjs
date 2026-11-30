@@ -38,7 +38,7 @@ export default [
   id: 'sopa-de-ajo-castellana', title: 'Sopa de ajo castellana', cat: 'Verduras, cremas y sopas', region: 'Castilla',
   desc: 'Pan duro, ajos y pimentón con caldo y huevo escalfado: la sopa humilde de Castilla.',
   diff: 1, serv: 4, prep: 10, cook: 25,
-  ing: ['8 diente|Ajo|laminados', '200 g|Pan duro|en rebanadas finas', '1 l|Caldo de carne o agua', '1 cda|Pimentón dulce', '60 ml|Aceite de oliva', '4 ud|Huevos', '100 g|Jamón serrano|en tacos', '|Sal|al gusto'],
+  ing: ['10 diente|Ajo|laminados', '150 g|Pan duro|en rebanadas finas', '1.25 l|Caldo de pollo o agua', '1 cda|Pimentón dulce', '60 ml|Aceite de oliva', '4 ud|Huevos', '100 g|Jamón serrano|en tacos', '|Sal|al gusto'],
   steps: [
     'Ajos|Dora los ajos en el aceite a fuego suave 2 minutos y retira la mitad.|2',
     'Pan y jamón|Añade el jamón y el pan; rehoga 2 minutos.|2',
@@ -48,7 +48,9 @@ export default [
   ],
   tools: ['Cazuela de barro'], tech: ['Rehogado', 'Escalfado'], all: ['Gluten', 'Huevo'],
   notes: 'El pimentón se quema en segundos: siempre fuera del fuego.',
-  storage: 'Al momento.', tags: ['sopa', 'clásico'], src: [CL], ver: false, vnote: NV,
+  storage: 'Al momento.', tags: ['sopa', 'clásico'],
+  src: [{ n: 'Real Academia de Gastronomía — Sopa de ajo', u: 'https://realacademiadegastronomia.com/recetas/sopa-de-ajo/' }, { n: 'Spain.info — Sopa de ajo', u: 'https://www.spain.info/en/recipe/garlic-soup/' }, { n: 'Spain.info — Sopas de ajo', u: 'https://www.spain.info/en/recipe/garlic-and-bread-soup/' }],
+  ver: true, vnote: 'Pan de víspera, ajo, pimentón fuera del fuego y agua o caldo caliente de la RAG (150 g de pan, 3 ajos, 1,5 l para 6) y de Spain.info; la versión rica con 10 ajos, 1,25 l de caldo, jamón y 4 huevos escalfados al horno sigue una de las recetas de Spain.info.',
 },
 {
   id: 'sopa-de-cebolla-gratinada', title: 'Sopa de cebolla gratinada', cat: 'Verduras, cremas y sopas', region: 'Francia',

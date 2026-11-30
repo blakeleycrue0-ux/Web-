@@ -188,7 +188,7 @@ export function RecipePage() {
                 {r.sources.map((s, k) => (
                   <span key={k} className="src">{s.url ? <a className="link-u" href={s.url} target="_blank" rel="noreferrer noopener">{s.name}</a> : s.name}{s.note ? <span className="muted"> — {s.note}</span> : null}</span>
                 ))}
-                {!r.verified && <span className="src muted small">Sin contrastar: {r.verifyNote}</span>}
+                {r.verifyNote && <span className="src muted small">{r.verified ? 'Verificación' : 'Sin contrastar'}: {r.verifyNote}</span>}
               </dd>
             </div>
           </dl>

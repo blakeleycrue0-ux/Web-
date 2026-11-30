@@ -1,4 +1,6 @@
 const CL = { n: 'Práctica culinaria clásica', note: 'Formulación de referencia; proporciones y tiempos redactados de nuevo.' }
+const RAG = (slug, name) => ({ n: `Real Academia de Gastronomía — ${name}`, u: `https://realacademiadegastronomia.com/recetas/${slug}/` })
+const SPAIN = (slug, name) => ({ n: `Spain.info — ${name}`, u: `https://www.spain.info/en/recipe/${slug}/` })
 const NV = 'Cantidades y tiempos redactados desde la práctica culinaria clásica; pendientes de contrastar con una fuente externa citable.'
 
 export default [
@@ -12,20 +14,22 @@ export default [
     'Marisco|En la paellera con aceite, sella las gambas y los langostinos 1 minuto por lado; reserva.|3',
     'Sofrito|Sofríe el calamar y el pimiento 5 minutos; añade el ajo, el tomate rallado y cocina 10 minutos hasta que reduzca. Añade el pimentón.|15',
     'Arroz|Echa el arroz en forma de cruz, nácaralo 1 minuto y reparte uniformemente.|1',
-    'Caldo y cocción|Vierte el caldo caliente (aprox. 2.8 veces el volumen de arroz), sala y cuece a fuego fuerte 8 minutos y a medio 8 minutos más sin remover.|16',
+    'Caldo y cocción|Vierte el caldo caliente (unas 2,5 veces el volumen del arroz), sala y cuece a fuego fuerte 8 minutos y a medio 8 minutos más sin remover.|16',
     'Mariscos|Añade mejillones y el marisco reservado los últimos 5 minutos.|5',
     'Socarrat|Sube el fuego 30-60 segundos para tostar la base; escucha un ligero crepitar.|1',
     'Reposar|Cubre con papel y reposa 5 minutos. Sirve con limón.|5',
   ],
   tools: ['Paellera de 38-40 cm', 'Fuego amplio'], tech: ['Sofrito', 'Cocción de arroz', 'Socarrat'], all: ['Crustáceos', 'Moluscos', 'Pescado'],
-  notes: 'No se remueve el arroz una vez añadido el caldo. La proporción habitual es de 1 volumen de arroz por 2.5-3 de caldo, según el fuego y la paellera.',
-  storage: 'Consumir en el día.', tags: ['arroz', 'marisco'], src: [CL], ver: false, vnote: NV,
+  notes: 'No se remueve el arroz una vez añadido el caldo. La proporción habitual de caldo es de 2,5 a 3 volúmenes por cada volumen de arroz, según el fuego y la paellera. La RAG, para la paella valenciana, usa 300 g de arroz con 1,5 l de agua (incluye el líquido de cocer carne y verduras).',
+  storage: 'Consumir en el día.', tags: ['arroz', 'marisco'],
+  src: [RAG('paella-valenciana', 'Paella valenciana (referencia de técnica)'), SPAIN('paella', 'Paella')],
+  ver: false, vnote: 'La técnica (fuego vivo, arroz repartido y sin remover, grano suelto) coincide con la RAG y Spain.info, pero ninguna da cantidades de una paella de marisco: la proporción de caldo (≈2,5 volúmenes) y las cantidades de marisco NO están contrastadas con una fuente citable.',
 },
 {
   id: 'arroz-negro', title: 'Arroz negro', cat: 'Arroces y pastas', region: 'Levante',
   desc: 'Arroz con sepia o calamar y tinta, sofrito de tomate y pimiento, servido con alioli.',
   diff: 2, serv: 4, prep: 25, cook: 40,
-  ing: ['320 g|Arroz bomba', '900 ml|Caldo de pescado|caliente', '500 g|Sepia o calamar|en trozos|w35', '2 sobre|Tinta de calamar|de 4 g cada uno', '2 ud|Tomates maduros|rallados', '1 ud|Pimiento verde|picado', '4 diente|Ajo|picado', '1 cdta|Pimentón dulce', '70 ml|Aceite de oliva', '|Sal|al gusto', '# Alioli', '2 diente|Ajo', '150 ml|Aceite de oliva suave', '1 pizca|Sal'],
+  ing: ['320 g|Arroz bomba', '800 ml|Caldo de pescado|caliente', '500 g|Sepia o calamar|en trozos|w35', '2 sobre|Tinta de calamar|de 4 g cada uno', '2 ud|Tomates maduros|rallados', '1 ud|Pimiento verde|picado', '4 diente|Ajo|picado', '1 cdta|Pimentón dulce', '70 ml|Aceite de oliva', '|Sal|al gusto', '# Alioli', '2 diente|Ajo', '150 ml|Aceite de oliva suave', '1 pizca|Sal'],
   steps: [
     'Sofrito|Rehoga el pimiento y el ajo 5 minutos; añade la sepia y dórala 5 minutos más.|10',
     'Tomate|Incorpora el tomate rallado y el pimentón; reduce 10 minutos hasta quedar oscuro.|10',
@@ -36,7 +40,9 @@ export default [
   ],
   tools: ['Paellera o cazuela ancha', 'Mortero'], tech: ['Sofrito', 'Cocción de arroz', 'Emulsión (alioli)'], all: ['Moluscos', 'Pescado'],
   notes: 'El alioli solo con ajo y aceite requiere paciencia: añade el aceite muy lentamente.',
-  storage: 'Consumir en el día.', tags: ['arroz', 'sepia'], src: [CL], ver: false, vnote: NV,
+  storage: 'Consumir en el día.', tags: ['arroz', 'sepia'],
+  src: [RAG('arroz-negro', 'Arroz negro'), SPAIN('arroz-negro', 'Arroz negro')],
+  ver: true, vnote: 'Proporción de caldo (≈2-2,5 partes por parte de arroz), cocción de 10 min a fuego vivo y 6-8 a fuego bajo (RAG) o 5 + 15 min (Spain.info), con chipirón y tinta; el sofrito y el alioli son de práctica habitual.',
 },
 {
   id: 'arroz-al-horno', title: 'Arroz al horno', cat: 'Arroces y pastas', region: 'Valencia',
@@ -86,7 +92,9 @@ export default [
   ],
   tools: ['Olla grande', 'Sartén amplia'], tech: ['Emulsión', 'Cocción al dente'], all: ['Gluten', 'Huevo', 'Lácteos'],
   notes: 'Se mezcla fuera del fuego para que el huevo no cuaje. El calor residual de la pasta es suficiente.',
-  storage: 'Al momento.', tags: ['pasta', 'italiana'], src: [CL], ver: false, vnote: NV,
+  storage: 'Al momento.', tags: ['pasta', 'italiana'],
+  src: [{ n: 'Wikibooks Cookbook — Spaghetti alla Carbonara', u: 'https://en.wikibooks.org/wiki/Cookbook:Spaghetti_alla_Carbonara' }],
+  ver: true, vnote: 'Método (huevos y queso mezclados con la pasta fuera del fuego, guanciale, pecorino, pimienta) coincide con Wikibooks, que usa 450 g de pasta, 225-500 g de guanciale, 5 yemas y queso; aquí se emplea una proporción más moderada de guanciale (150 g) y se añade agua de cocción.',
 },
 {
   id: 'lasana-bolonesa', title: 'Lasaña boloñesa', cat: 'Arroces y pastas', region: 'Emilia-Romaña',

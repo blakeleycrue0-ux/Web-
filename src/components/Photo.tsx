@@ -15,7 +15,7 @@ export function Photo({ recipe, ratio = '4 / 5', className = '', priority = fals
       ) : (
         <div className="plate" aria-label={recipe.title} role="img">
           <span className="kicker accent num">{String(idx).padStart(2, '0')}</span>
-          <span className="t">{recipe.title}</span>
+          <span className="t" aria-hidden="true">{recipe.title.trim().charAt(0).toUpperCase()}</span>
         </div>
       )}
     </div>

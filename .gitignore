@@ -5,3 +5,4 @@ dist
 .taste-skill
 shots
 *.log
+.photo-state.json

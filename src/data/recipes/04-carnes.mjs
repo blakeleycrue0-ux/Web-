@@ -1,4 +1,6 @@
 const CL = { n: 'Práctica culinaria clásica', note: 'Formulación de referencia; proporciones, tiempos y temperaturas redactados de nuevo. Las temperaturas internas de seguridad siguen las recomendaciones habituales (aves 74 °C, cerdo 63 °C, carne picada 71 °C).' }
+const RAG = (slug, name) => ({ n: `Real Academia de Gastronomía — ${name}`, u: `https://realacademiadegastronomia.com/recetas/${slug}/` })
+const SPAIN = (slug, name) => ({ n: `Spain.info — ${name}`, u: `https://www.spain.info/en/recipe/${slug}/` })
 const NV = 'Cantidades y tiempos redactados desde la práctica culinaria clásica; pendientes de contrastar con una fuente externa citable.'
 
 export default [
@@ -16,7 +18,9 @@ export default [
   ],
   tools: ['Bandeja de horno', 'Termómetro de cocina', 'Pincel'], tech: ['Salado en seco', 'Asado'], all: ['Lácteos'],
   notes: 'El salado previo y el reposo sin tapar son la clave para una piel crujiente.',
-  storage: 'Refrigerado 3 días.', tags: ['horno', 'pollo'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigerado 3 días.', tags: ['horno', 'pollo'],
+  src: [CL, { n: 'USDA FSIS — Safe Minimum Internal Temperature Chart', u: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart' }],
+  ver: false, vnote: 'Las temperaturas internas de seguridad (aves 74 °C, carne picada 71 °C, cortes enteros de cerdo/ternera/cordero y pescado 63 °C con reposo) siguen la tabla de USDA FSIS; el resto de cantidades y tiempos NO está contrastado con una fuente citable.',
 },
 {
   id: 'estofado-de-ternera', title: 'Estofado de ternera', cat: 'Carnes', region: 'Clásico',
@@ -72,7 +76,7 @@ export default [
   id: 'albondigas-en-salsa', title: 'Albóndigas en salsa', cat: 'Carnes', region: 'España',
   desc: 'Albóndigas de ternera y cerdo fritas y guisadas en una salsa de cebolla, vino blanco y caldo.',
   diff: 2, serv: 4, prep: 30, cook: 45,
-  ing: ['# Albóndigas', '300 g|Carne picada de ternera', '300 g|Carne picada de cerdo', '1 ud|Huevo', '50 g|Miga de pan|remojada en leche', '50 ml|Leche', '2 diente|Ajo|picado', '1 manojo|Perejil|picado', '1 cdta|Sal', '|Harina de trigo|para rebozar', '# Salsa', '1 ud|Cebolla|picada fina|w10', '1 ud|Zanahoria|rallada|w15', '100 ml|Vino blanco', '500 ml|Caldo de carne', '1 cda|Harina de trigo', '60 ml|Aceite de oliva'],
+  ing: ['# Albóndigas', '250 g|Carne picada de ternera', '250 g|Carne picada de cerdo', '1 ud|Huevo', '60 g|Miga de pan|remojada en leche', '80 ml|Leche', '2 diente|Ajo|picado', '1 manojo|Perejil|picado', '1 cdta|Sal', '|Harina de trigo|para rebozar', '# Salsa', '1 ud|Cebolla|picada fina|w10', '1 ud|Zanahoria|rallada|w15', '100 ml|Vino blanco seco', '2 ud|Tomates|rallados', '500 ml|Caldo de carne', '1 cda|Harina de trigo', '60 ml|Aceite de oliva'],
   steps: [
     'Masa|Mezcla las carnes con huevo, miga de pan escurrida, ajo, perejil y sal; amasa poco.',
     'Formar|Forma bolas de 30 g y pásalas por harina.',
@@ -83,7 +87,9 @@ export default [
   ],
   tools: ['Sartén', 'Cazuela'], tech: ['Amasado', 'Fritura', 'Guiso'], all: ['Gluten', 'Huevo', 'Lácteos', 'Sulfitos'],
   notes: 'Mojar las manos en agua facilita bolear sin que se pegue la carne.',
-  storage: 'Refrigeradas 3 días; congelan bien.', tags: ['guiso', 'clásico'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigeradas 3 días; congelan bien.', tags: ['guiso', 'clásico'],
+  src: [RAG('albondigas', 'Albóndigas'), SPAIN('albondigas-abuela', 'Albóndigas de la abuela')],
+  ver: true, vnote: 'Mezcla de ternera y cerdo con miga de pan, leche y huevo, fritas y guisadas en salsa de verduras, vino blanco, tomate y 500 g de caldo (unos 20 min de salsa y 15 min con las albóndigas) según la RAG; cantidades reescaladas de 6 a 4 raciones.',
 },
 {
   id: 'carrillera-al-vino-tinto', title: 'Carrilleras al vino tinto', cat: 'Carnes', region: 'España',
@@ -143,13 +149,15 @@ export default [
     'Sellar|Sazona y enharina el rabo; dóralo bien por todos los lados en aceite, por tandas, 12 minutos. Reserva.|12',
     'Sofrito|Pocha las verduras y el ajo en la misma cazuela 15 minutos.|15',
     'Vino|Añade el vino y reduce a la mitad.|10',
-    'Estofar|Devuelve el rabo, añade caldo y laurel; cubre y cuece a fuego suave 3 horas y media (o 160 °C en horno) hasta que la carne se desprenda del hueso.|210|160',
+    'Estofar|Devuelve el rabo, añade caldo y laurel; cubre y cuece tapado a fuego suave unas 3 horas (o a 160 °C en horno) hasta que la carne se desprenda del hueso.|180|160',
     'Salsa|Retira la carne, tritura la salsa y redúcela hasta que espese.|15',
     'Servir|Vuelve a calentar el rabo en la salsa; sirve con patatas fritas o puré.',
   ],
   tools: ['Cazuela de hierro o olla exprés'], tech: ['Sellado', 'Estofado', 'Reducción'], all: ['Gluten', 'Sulfitos'],
   notes: 'En olla a presión baja a 60-70 minutos.',
-  storage: 'Refrigerado 4 días; congela bien.', tags: ['guiso', 'tradicional'], src: [CL], ver: false, vnote: NV,
+  storage: 'Refrigerado 4 días; congela bien.', tags: ['guiso', 'tradicional'],
+  src: [RAG('rabo-de-toro', 'Rabo de toro'), SPAIN('rabo-toro', 'Rabo de toro')],
+  ver: true, vnote: 'Técnica (rabo en pedazos, estofado tapado unas 3 h hasta que se separe del hueso, patatas fritas) de la RAG y Spain.info; la RAG usa 2 kg de rabo, 4 cebollas, azafrán y 1/2 l de oloroso, aquí se usa vino tinto y caldo como variante.',
 },
 {
   id: 'entrecot-a-la-plancha', title: 'Entrecot a la plancha', cat: 'Carnes', region: 'Clásico',
@@ -164,7 +172,9 @@ export default [
     'Reposar|Reposa sobre rejilla 5 minutos: punto medio-poco hecho a 52-55 °C en el centro.|5|54',
   ],
   tools: ['Sartén de hierro', 'Termómetro de cocina'], tech: ['Sellado', 'Bañado en mantequilla'], all: ['Lácteos'],
-  notes: 'Puntos orientativos: poco hecho 50-52 °C, al punto 54-57 °C, hecho 63 °C o más.',
-  storage: 'Al momento.', tags: ['ternera', 'plancha'], src: [CL], ver: false, vnote: NV,
+  notes: 'Puntos orientativos de cocina: poco hecho 50-52 °C, al punto 54-57 °C. Ojo: la recomendación oficial de seguridad (USDA) para filetes y cortes enteros es 63 °C con 3 minutos de reposo; cocinar por debajo supone aceptar ese riesgo.',
+  storage: 'Al momento.', tags: ['ternera', 'plancha'],
+  src: [CL, { n: 'USDA FSIS — Safe Minimum Internal Temperature Chart', u: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart' }],
+  ver: false, vnote: 'Las temperaturas internas de seguridad (aves 74 °C, carne picada 71 °C, cortes enteros de cerdo/ternera/cordero y pescado 63 °C con reposo) siguen la tabla de USDA FSIS; el resto de cantidades y tiempos NO está contrastado con una fuente citable.',
 },
 ]
