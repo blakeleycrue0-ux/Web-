@@ -243,45 +243,6 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .sheet-cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
 .sheet-steps { display: grid; gap: 10px; font-size: 14.5px; line-height: 1.5; }
 
-/* ---------- modo cocina ---------- */
-.cook { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); position: relative; overflow: hidden; }
-.cook-top { display: flex; align-items: center; gap: 14px; padding: 10px var(--gutter); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.cook-x { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--ink); transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease); }
-.cook-x:hover { background: var(--ink); color: var(--bg); } .cook-x:active { transform: scale(.95); }
-.cook-name { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cook-voice { padding: 4px var(--gutter); }
-.cook-timers { display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); }
-.ct { position: relative; display: grid; grid-template-columns: auto auto; grid-template-areas: 'l t' 'a a'; gap: 2px 18px; padding: 10px var(--gutter) 12px; border-right: 1px solid var(--line); min-width: 260px; align-items: center; }
-.ct .kicker { grid-area: l; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ct-t { grid-area: t; font-size: 30px; font-weight: 700; font-family: var(--sans); font-stretch: 75%; justify-self: end; }
-.ct .row { grid-area: a; }
-.ct.done { background: var(--accent); color: #fff; } .ct.done .btn { border-color: #fff; color: #fff; }
-.cook-alarm { background: var(--accent); color: #fff; text-align: center; padding: 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; animation: blink 1s steps(2) infinite; }
-@keyframes blink { 50% { opacity: .75; } }
-.cook-main { flex: 1; display: grid; align-items: center; padding: 0 var(--gutter); min-height: 0; }
-.cook-step { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--gutter); align-items: center; max-width: var(--max); width: 100%; margin: 0 auto; }
-.cook-num { font-size: clamp(260px, 44vw, 720px); line-height: .78; letter-spacing: -.02em; color: var(--ink); user-select: none; margin-left: -0.04em; }
-.cook-info { display: grid; gap: 18px; padding: 24px 0; border-left: 1px solid var(--line); padding-left: var(--gutter); align-content: center; }
-.cook-title { font-size: clamp(40px, 5vw, 84px); text-wrap: balance; }
-.cook-text { font-size: clamp(20px, 2vw, 30px); line-height: 1.4; max-width: 34ch; }
-.cook-tools { display: flex; gap: 28px; align-items: stretch; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 16px; }
-.cook-temp, .cook-timer-btn { display: flex; align-items: baseline; gap: 12px; }
-.cook-temp .cond, .cook-timer-btn .cond { font-size: clamp(52px, 6vw, 96px); line-height: .9; }
-.cook-timer-btn { padding: 6px 18px 6px 0; transition: color 160ms var(--ease), transform 120ms var(--ease); } .cook-timer-btn:hover { color: var(--accent); } .cook-timer-btn:active { transform: scale(.97); }
-.cook-ings { display: grid; gap: 8px; }
-.cook-ings li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
-.cook-q { font-weight: 700; }
-.cook-foot { border-top: 1px solid var(--ink); }
-.cook-prog { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 10px var(--gutter) 0; }
-.cook-prog button { width: 100%; height: 14px; position: relative; } .cook-prog button::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--line); transition: background-color 200ms var(--ease), height 200ms var(--ease), top 200ms var(--ease); }
-.cook-prog button[data-done='true']::before { background: var(--ink); } .cook-prog button[aria-current='true']::before { background: var(--accent); height: 4px; top: 5px; }
-.cook-nav { display: grid; grid-template-columns: 1fr 2fr; }
-.cook-btn { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 84px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; border-top: 1px solid var(--line); transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease); }
-.cook-btn:hover { background: var(--paper); } .cook-btn:active { transform: scale(.985); } .cook-btn[disabled] { opacity: .3; pointer-events: none; }
-.cook-btn.solid { background: var(--ink); color: var(--bg); } .cook-btn.solid:hover { background: var(--accent); }
-.cook-help { position: fixed; right: 0; top: 0; bottom: 0; width: min(520px, 100%); background: var(--paper); border-left: 1px solid var(--ink); padding: 16px; overflow: auto; z-index: 30; display: grid; align-content: start; gap: 12px; animation: slide 260ms var(--ease); }
-@keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-
 /* ---------- responsive ---------- */
 @media (max-width: 1200px) {
   .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -325,12 +286,6 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
   .trow { grid-template-columns: 80px 70px 1fr 90px 36px; gap: 8px; }
   .trow.five { grid-template-columns: 1fr 1fr 1fr 1fr; } .trow.five > :nth-child(6) { grid-column: 4; } .trow.head.five span:nth-child(5), .trow.head.five span:nth-child(6) { display: none; }
   .sheet-meta, .sheet-sum { grid-template-columns: 1fr 1fr; } .sheet-cols { grid-template-columns: 1fr; }
-  .cook-step { grid-template-columns: 1fr; gap: 0; align-items: start; }
-  .cook-num { font-size: clamp(150px, 46vw, 300px); line-height: .8; padding-top: 8px; }
-  .cook-info { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
-  .cook-main { align-items: start; overflow-y: auto; }
-  .cook-name { max-width: 18ch; } .cook-wake { display: none; }
-  .cook-btn { min-height: 72px; }
 }
 @media (max-width: 520px) {
   .ex-grid { grid-template-columns: 1fr 1fr; }
@@ -346,12 +301,3 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
   .foot { display: none; }
 }
 
-/* tablet en vertical sobre la encimera: números y texto legibles a distancia */
-@media (max-width: 900px) and (min-width: 600px) {
-  .cook-num { font-size: min(56vw, 38dvh); }
-  .cook-title { font-size: clamp(52px, 8vw, 84px); }
-  .cook-text { font-size: 30px; max-width: 34ch; }
-  .cook-ings li { font-size: 22px; grid-template-columns: 170px 1fr; }
-  .cook-temp .cond, .cook-timer-btn .cond { font-size: 100px; }
-  .cook-btn { min-height: 96px; font-size: 14px; }
-}

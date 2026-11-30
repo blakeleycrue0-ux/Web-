@@ -19,6 +19,5 @@
 .tabbtn, .ed-i, .kicker { letter-spacing: 0.04em; }
 .btn.sm { font-size: 14px; }
 .ti[aria-current='page'] { font-family: var(--sans); font-style: normal; font-size: 18px; font-weight: 650; }
-.cook-title { font-size: clamp(30px, 3.6vw, 52px); }
 .rc-photo { border-radius: var(--r); overflow: hidden; }
 .rc-photo .photo { border-radius: 0; }

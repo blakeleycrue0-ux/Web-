@@ -32,14 +32,14 @@ const strip = (h = '') => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').repla
 const OK_LIC = /^(cc0|public domain|pd\b|cc[- ]by(?![- ]n)(?:[- ]sa)?)/i
 
 let last = 0
-async function get(url, tries = 8) {
+async function get(url, tries = 12) {
   for (let k = 0; k < tries; k++) {
     const wait = Math.max(0, last + DELAY - Date.now()); if (wait) await sleep(wait)
     last = Date.now()
     try {
       const r = await fetch(url, { headers: { 'User-Agent': UA, 'Api-User-Agent': UA } })
       if (r.status === 404) return null
-      if (r.status === 429 || r.status >= 500) { const w = Math.min(240, 20 * 2 ** k); console.log(`  ${r.status}; espero ${w}s`); await sleep(w * 1000); continue }
+      if (r.status === 429 || r.status >= 500) { const ra = Number(r.headers.get('retry-after')); const w = ra > 0 ? Math.min(900, ra + 5) : Math.min(240, 20 * 2 ** k); console.log(`  ${r.status}; espero ${w}s (retry-after ${ra || '-'})`); await sleep(w * 1000); continue }
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       return r
     } catch (e) { if (k === tries - 1) throw e; await sleep(15000) }

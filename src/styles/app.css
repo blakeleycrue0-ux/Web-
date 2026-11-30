@@ -58,3 +58,48 @@
   .ah-search form { padding-left: 14px; } .ah-search form .btn { padding: 0 16px; }
 }
 @media (max-width: 520px) { .ah-feat-side { grid-template-columns: 1fr; } }
+
+/* ===== Modo cocina ===== */
+.ck { min-height: 100dvh; display: flex; flex-direction: column; background: #fff; }
+.ck-top { display: flex; align-items: center; gap: 12px; padding: 10px var(--gutter); max-width: 1200px; width: 100%; margin: 0 auto; flex-wrap: wrap; }
+.ck-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background-color 160ms var(--ease), transform 120ms var(--ease); }
+.ck-x:hover { background: var(--warm); } .ck-x:active { transform: scale(.94); }
+.ck-title { min-width: 0; }
+.ck-recipe { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 38ch; }
+.ck-count { font-size: 14px; color: var(--muted); }
+.ck-bar { height: 4px; background: var(--line); } .ck-bar i { display: block; height: 100%; background: var(--accent); transition: width 300ms var(--ease); }
+.ck-voicemsg { padding: 6px var(--gutter); max-width: 1200px; margin: 0 auto; width: 100%; }
+.ck-alarm { background: var(--accent); color: #fff; text-align: center; padding: 10px; font-weight: 600; animation: blink 1s steps(2) infinite; }
+.ck-main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) var(--gutter); display: grid; align-content: start; gap: 24px; }
+.ck-step { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.ck-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.ck-kicker .num { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 13px; }
+.ck-h { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+.ck-text { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.5; margin-top: 16px; max-width: 36em; color: var(--ink-2); }
+.ck-temp { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 16px; border-radius: 999px; background: var(--warm); border: 1px solid var(--line); font-size: 18px; font-weight: 650; }
+.ck-side { display: grid; gap: 28px; }
+.ck-sh { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; color: var(--muted); margin-bottom: 6px; }
+.ck-ings li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.ck-ings li:first-child { border-top: 1px solid var(--line); }
+.ck-ings em { color: var(--muted); font-style: normal; font-size: 15px; }
+.ck-timer { padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--warm); display: grid; gap: 10px; justify-items: start; }
+.ck-clock { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.ck-timer.done { background: var(--accent); color: #fff; border-color: var(--accent); } .ck-timer.done .ck-sh { color: #fff; }
+.ck-timers { display: flex; gap: 12px; flex-wrap: wrap; }
+.ck-timers li { position: relative; display: grid; grid-template-columns: auto auto; gap: 4px 16px; align-items: center; padding: 12px 16px 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 240px; }
+.ck-timers .ck-tl { font-size: 13px; color: var(--muted); max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-timers b { font-size: 24px; justify-self: end; }
+.ck-timers i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: left; transition: transform 300ms linear; }
+.ck-timers li.done { background: var(--accent); color: #fff; border-color: var(--accent); } .ck-timers li.done .ck-tl { color: #fff; } .ck-timers li > :last-child { grid-column: 1 / -1; }
+.ck-foot { position: sticky; bottom: 0; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); }
+.ck-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.ck-dots button { width: 22px; height: 22px; position: relative; } .ck-dots button::before { content: ''; position: absolute; left: 4px; right: 4px; top: 9px; height: 4px; border-radius: 2px; background: var(--line); transition: background-color 200ms var(--ease); }
+.ck-dots button[data-done='true']::before { background: var(--ink); } .ck-dots button[aria-current='true']::before { background: var(--accent); }
+.ck-nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; max-width: calc(1200px - 2 * var(--gutter)); margin: 0 auto; }
+.ck-nav .btn { min-height: 56px; font-size: 16px; }
+.ck-help { position: fixed; right: 0; top: 0; bottom: 0; width: min(500px, 100%); background: #fff; border-left: 1px solid var(--line); padding: 16px; overflow: auto; z-index: 30; display: grid; align-content: start; gap: 12px; animation: slide 240ms var(--ease); box-shadow: -20px 0 40px -30px rgba(0,0,0,.25); }
+@media (max-width: 900px) {
+  .ck-step { grid-template-columns: 1fr; gap: 22px; }
+  .ck-voice span, .ck-recipe { max-width: 20ch; }
+  .ck-ings li { grid-template-columns: 96px 1fr; }
+}

@@ -10,6 +10,7 @@ import { CookMode } from './pages/CookMode'
 import { Assistant } from './pages/Assistant'
 import { Tools } from './pages/Tools'
 import { TechSheet } from './pages/TechSheet'
+import { Credits } from './pages/Credits'
 
 export function App() {
   return (
@@ -28,6 +29,7 @@ export function App() {
         <Route path="asistente" element={<Assistant />} />
         <Route path="herramientas/:tool?" element={<Tools />} />
         <Route path="ficha/:id" element={<TechSheet />} />
+        <Route path="creditos" element={<Credits />} />
         <Route path="*" element={<Home />} />
       </Route>
       <Route path="*" element={<Landing />} />

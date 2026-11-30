@@ -50,3 +50,15 @@ export function useInView<T extends HTMLElement>(margin = '-20% 0px') {
 }
 
 export { useTransform }
+
+/** Recetas con fotografía real (la landing nunca muestra huecos «pendientes»). */
+export const photoRecipes = (ids?: string[]): Recipe[] => (ids ? withPhoto(ids) : library.filter((r) => r.photo))
+export const SCREENS = `${import.meta.env.BASE_URL}landing/screens`
+export const screen = (n: string) => `${SCREENS}/${n}.jpg`
+
+/** Progreso 0..1 de la ventana de un elemento que cruza el viewport (para efectos de profundidad sin fijar la escena). */
+export function useFlow(ref: RefObject<HTMLElement | null>) {
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  return { p: scrollYProgress, reduce: !!reduce }
+}
