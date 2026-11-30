@@ -1,0 +1,31 @@
+import { Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { Home } from './pages/Home'
+import { Explore } from './pages/Explore'
+import { RecipePage } from './pages/RecipePage'
+import { MyRecipes } from './pages/MyRecipes'
+import { Editor } from './pages/Editor'
+import { CookMode } from './pages/CookMode'
+import { Assistant } from './pages/Assistant'
+import { Tools } from './pages/Tools'
+import { TechSheet } from './pages/TechSheet'
+
+export function App() {
+  return (
+    <Routes>
+      <Route path="/cocinar/:id" element={<CookMode />} />
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="explorar" element={<Explore />} />
+        <Route path="receta/:id" element={<RecipePage />} />
+        <Route path="mis-recetas" element={<MyRecipes />} />
+        <Route path="mis-recetas/nueva" element={<Editor />} />
+        <Route path="mis-recetas/:id/editar" element={<Editor />} />
+        <Route path="asistente" element={<Assistant />} />
+        <Route path="herramientas/:tool?" element={<Tools />} />
+        <Route path="ficha/:id" element={<TechSheet />} />
+        <Route path="*" element={<Home />} />
+      </Route>
+    </Routes>
+  )
+}

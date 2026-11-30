@@ -1,0 +1,42 @@
+/* ---------- navegación ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 40; background: var(--bg);
+  border-bottom: 1px solid var(--line); height: var(--nav-h);
+  display: grid; grid-template-columns: 1fr auto; align-items: stretch;
+}
+.nav .slot { display: flex; align-items: center; padding: 0 var(--gutter); min-width: 0; }
+.nav .slot img { height: 22px; }
+.nav .slot .name { font-family: var(--serif); font-size: 20px; letter-spacing: -0.01em; }
+.nav .menu { display: flex; }
+.nav .menu a {
+  position: relative; display: flex; align-items: center; gap: 10px; padding: 0 26px; border-left: 1px solid var(--line);
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  transition: background-color 180ms var(--ease);
+}
+.nav .menu a .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+.nav .menu a:hover { background: var(--paper); }
+.nav .menu a[aria-current='page'] { background: var(--ink); color: var(--bg); }
+.nav .menu a[aria-current='page'] .n { color: var(--bg); opacity: 0.6; }
+.nav .menu a:active { transform: scale(0.98); }
+
+.tabs { display: none; }
+
+@media (max-width: 900px) {
+  .nav { grid-template-columns: 1fr; height: 48px; }
+  .nav .menu { display: none; }
+  .tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  .tabs a { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 10px; border-left: 1px solid var(--line); min-width: 0; }
+  .tabs a:first-child { border-left: 0; }
+  .tabs a .n { font-size: 10px; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+  .tabs a .l { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tabs a[aria-current='page'] { background: var(--ink); color: var(--bg); }
+  .tabs a[aria-current='page'] .n { color: var(--bg); opacity: 0.6; }
+  .app { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- pie ---------- */
+.foot { border-top: 1px solid var(--line); margin-top: 96px; padding: 28px var(--gutter) 40px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
