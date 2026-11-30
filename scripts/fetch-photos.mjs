@@ -51,6 +51,34 @@ const fileOf = (src) => {
   return decodeURIComponent(parts.includes('thumb') ? parts[parts.length - 2] : parts[parts.length - 1])
 }
 
+// Resuelve de golpe la imagen principal de muchos artículos (action=query&prop=pageimages).
+async function prefetch(specs) {
+  const byLang = {}
+  for (const spec of new Set(specs)) {
+    if (state.lead[spec] !== undefined) continue
+    const [lang, ...rest] = spec.split(':'); (byLang[lang] ??= []).push({ spec, title: rest.join(':').replace(/_/g, ' ') })
+  }
+  for (const [lang, items] of Object.entries(byLang)) {
+    for (let i = 0; i < items.length; i += 40) {
+      const chunk = items.slice(i, i + 40)
+      const u = new URL(`https://${lang}.wikipedia.org/w/api.php`)
+      Object.entries({ action: 'query', format: 'json', redirects: 1, prop: 'pageimages', piprop: 'name|original', pilimit: 50, titles: chunk.map((c) => c.title).join('|') }).forEach(([k, v]) => u.searchParams.set(k, v))
+      const j = await (await get(u.toString())).json()
+      const alias = new Map()
+      for (const n of j.query?.normalized ?? []) alias.set(n.from, n.to)
+      for (const n of j.query?.redirects ?? []) alias.set(n.from, n.to)
+      const pages = Object.values(j.query?.pages ?? {})
+      for (const c of chunk) {
+        let t = c.title; for (let k = 0; k < 3; k++) t = alias.get(t) ?? t
+        const p = pages.find((x) => x.title === t)
+        const o = p?.original
+        state.lead[c.spec] = p && o ? { file: p.pageimage ?? fileOf(o.source), w: o.width, h: o.height, page: p.title, lang } : null
+      }
+      save(); console.log(`lote ${lang}: ${chunk.length} artículos`)
+    }
+  }
+}
+
 async function lead(spec) {
   if (state.lead[spec] !== undefined) return state.lead[spec]
   const [lang, ...rest] = spec.split(':'); const title = rest.join(':')
@@ -86,6 +114,7 @@ const todo = lib.filter((r) => !photos[r.id] && sources[r.id] && (!only.length |
 console.log(`${todo.length} recetas por resolver (${Object.keys(photos).length} ya con foto).`)
 
 // 1) imagen principal de cada artículo
+await prefetch(todo.flatMap((r) => sources[r.id]))
 const picks = {}
 for (const r of todo) {
   for (const spec of sources[r.id]) {

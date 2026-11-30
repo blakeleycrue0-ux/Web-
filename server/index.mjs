@@ -20,7 +20,7 @@ if (existsSync(envFile)) {
 const KEY = process.env.ANTHROPIC_API_KEY
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5'
 const PORT = Number(process.env.PORT || 8787)
-const API = 'https://api.anthropic.com/v1/messages'
+const API = process.env.ANTHROPIC_API_URL || 'https://api.anthropic.com/v1/messages'
 
 const SYSTEM = `Eres un asistente especializado en cocina y gastronomía integrado en una aplicación de recetas. Respondes siempre en español, con claridad y concisión.
 
