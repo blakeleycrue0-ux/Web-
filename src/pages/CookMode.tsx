@@ -91,7 +91,7 @@ export function CookMode() {
   useEffect(() => () => voice.current?.stop(), [])
 
   if (!r) return (
-    <div className="cook"><div className="empty" style={{ padding: 48 }}><p className="display" style={{ fontSize: 56 }}>Receta no encontrada</p><Link className="link" to="/explorar">Volver</Link></div></div>
+    <div className="cook"><div className="empty" style={{ padding: 48 }}><p className="display" style={{ fontSize: 56 }}>Receta no encontrada</p><Link className="link" to="/app/explorar">Volver</Link></div></div>
   )
 
   const used = (cur?.uses ?? []).map((i) => ({ i, ing: r.ingredients[i] })).filter((x) => x.ing)
@@ -102,7 +102,7 @@ export function CookMode() {
   return (
     <div className="cook">
       <header className="cook-top">
-        <button className="cook-x" aria-label="Salir del modo cocina" onClick={() => nav(`/receta/${r.id}`)}><IconClose /></button>
+        <button className="cook-x" aria-label="Salir del modo cocina" onClick={() => nav(`/app/receta/${r.id}`)}><IconClose /></button>
         <span className="kicker cook-name">{r.title}</span>
         <span className="grow" />
         <div className="stepper" role="group" aria-label="Raciones">
@@ -188,7 +188,7 @@ export function CookMode() {
         <div className="cook-nav">
           <button className="cook-btn" onClick={() => go(-1)} disabled={step === 0}><IconArrowLeft /> Anterior</button>
           {finished ? (
-            <button className="cook-btn solid" onClick={() => { endSession(r.id); nav(`/receta/${r.id}`) }}>Terminar</button>
+            <button className="cook-btn solid" onClick={() => { endSession(r.id); nav(`/app/receta/${r.id}`) }}>Terminar</button>
           ) : (
             <button className="cook-btn solid" onClick={() => go(1)}>Siguiente <IconArrow /></button>
           )}

@@ -45,7 +45,7 @@ export function MyRecipes() {
 
   const duplicate = (r: Recipe) => {
     const c: Recipe = { ...structuredClone(r), id: uid(), title: `${r.title} (copia)`, mine: true, draft: false, history: [] }
-    upsertMine(c); nav(`/mis-recetas/${c.id}/editar`)
+    upsertMine(c); nav(`/app/mis-recetas/${c.id}/editar`)
   }
   const doExport = () => {
     const blob = new Blob([exportData()], { type: 'application/json' })
@@ -67,7 +67,7 @@ export function MyRecipes() {
         </div>
         <h1 className="display ex-title">Mis recetas</h1>
         <div className="row wrap" style={{ marginTop: 8 }}>
-          <Link to="/mis-recetas/nueva" className="btn solid"><IconPlus /> Nueva receta</Link>
+          <Link to="/app/mis-recetas/nueva" className="btn solid"><IconPlus /> Nueva receta</Link>
           <button className="btn" onClick={doExport}>Exportar recetario</button>
           <button className="btn" onClick={() => file.current?.click()}>Importar</button>
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void doImport(e.target.files?.[0]); e.target.value = '' }} />
@@ -110,16 +110,16 @@ export function MyRecipes() {
         <div className="empty">
           <p className="display" style={{ fontSize: 'clamp(32px,5vw,72px)' }}>{tab === 'mias' ? 'Todavía no has escrito ninguna.' : 'Aquí aún no hay nada.'}</p>
           <p className="muted">{tab === 'mias' ? 'Empieza desde cero, duplica una receta de la biblioteca o impórtala desde un texto.' : 'Guarda recetas desde la biblioteca para reunirlas aquí.'}</p>
-          <div className="row wrap" style={{ marginTop: 16 }}><Link className="btn" to="/explorar">Explorar la biblioteca</Link><Link className="btn solid" to="/mis-recetas/nueva">Nueva receta</Link></div>
+          <div className="row wrap" style={{ marginTop: 16 }}><Link className="btn" to="/app/explorar">Explorar la biblioteca</Link><Link className="btn solid" to="/app/mis-recetas/nueva">Nueva receta</Link></div>
         </div>
       ) : (
         <ol className="rows">
           {list.map((r, i) => (
             <li key={r.id} className="rrow">
               <span className="kicker accent num rrow-n">{String(i + 1).padStart(2, '0')}</span>
-              <Link to={`/receta/${r.id}`} className="rrow-ph"><Photo recipe={r} ratio="1 / 1" /></Link>
+              <Link to={`/app/receta/${r.id}`} className="rrow-ph"><Photo recipe={r} ratio="1 / 1" /></Link>
               <div className="rrow-main">
-                <Link to={`/receta/${r.id}`}><h3 className="display rrow-t">{r.title}</h3></Link>
+                <Link to={`/app/receta/${r.id}`}><h3 className="display rrow-t">{r.title}</h3></Link>
                 <p className="small muted num">
                   {r.category} · {fmtDuration(totalMin(r))} · {DIFFICULTY_LABEL[r.difficulty]}{r.draft ? ' · BORRADOR' : ''}{r.mine ? '' : ' · biblioteca'}
                 </p>
@@ -130,7 +130,7 @@ export function MyRecipes() {
                 <button className="btn icon sm quiet" aria-label="Duplicar" onClick={() => duplicate(r)}><IconCopy /></button>
                 {r.mine ? (
                   <>
-                    <Link className="btn icon sm quiet" aria-label="Editar" to={`/mis-recetas/${r.id}/editar`}><IconEdit /></Link>
+                    <Link className="btn icon sm quiet" aria-label="Editar" to={`/app/mis-recetas/${r.id}/editar`}><IconEdit /></Link>
                     <button className="btn icon sm quiet" aria-label="Eliminar" onClick={() => { if (confirm(`¿Eliminar "${r.title}"?`)) deleteMine(r.id) }}><IconTrash /></button>
                   </>
                 ) : saved.some((s) => s.id === r.id) ? (

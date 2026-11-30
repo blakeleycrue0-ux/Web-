@@ -73,7 +73,7 @@ export function Editor() {
       ingredients: r.ingredients.filter((i) => i.name.trim()),
       steps: r.steps.filter((s) => s.text.trim()).map((s) => ({ ...s, title: s.title.trim() || 'Paso' })),
     }
-    upsertMine(clean); setSaved('publicada'); nav(`/receta/${clean.id}`)
+    upsertMine(clean); setSaved('publicada'); nav(`/app/receta/${clean.id}`)
   }
 
   const doImport = async () => {
@@ -98,7 +98,7 @@ export function Editor() {
           <div className="ed-actions">
             <button className="btn solid" onClick={publish} disabled={problems.length > 0}>{r.draft === false || existing?.draft === false ? 'Guardar cambios' : 'Publicar receta'}</button>
             {problems.length > 0 && <p className="small muted">{problems.join(' · ')}</p>}
-            {existing && <button className="btn quiet sm" onClick={() => { if (confirm('¿Eliminar esta receta?')) { deleteMine(r.id); nav('/mis-recetas') } }}>Eliminar</button>}
+            {existing && <button className="btn quiet sm" onClick={() => { if (confirm('¿Eliminar esta receta?')) { deleteMine(r.id); nav('/app/mis-recetas') } }}>Eliminar</button>}
           </div>
         </nav>
 

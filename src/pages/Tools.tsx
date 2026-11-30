@@ -231,8 +231,8 @@ export function Tools() {
       </header>
       <div className="tools-grid">
         <nav className="tools-index" aria-label="Herramientas">
-          <ol>{TOOLS.map((t, i) => (<li key={t.id}><Link to={`/herramientas/${t.id}`} aria-current={t.id === cur.id ? 'page' : undefined} className="ti"><span className="accent num kicker">{String(i + 1).padStart(2, '0')}</span><span>{t.label}</span></Link></li>))}</ol>
-          <label className="field tools-select"><span>Herramienta</span><select className="select" value={cur.id} onChange={(e) => nav(`/herramientas/${e.target.value}`)}>{TOOLS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+          <ol>{TOOLS.map((t, i) => (<li key={t.id}><Link to={`/app/herramientas/${t.id}`} aria-current={t.id === cur.id ? 'page' : undefined} className="ti"><span className="accent num kicker">{String(i + 1).padStart(2, '0')}</span><span>{t.label}</span></Link></li>))}</ol>
+          <label className="field tools-select"><span>Herramienta</span><select className="select" value={cur.id} onChange={(e) => nav(`/app/herramientas/${e.target.value}`)}>{TOOLS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
         </nav>
         <section className="tool" aria-labelledby="tool-h">
           <h2 id="tool-h" className="display tool-title">{cur.label}</h2>

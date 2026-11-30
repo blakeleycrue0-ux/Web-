@@ -89,7 +89,7 @@ export function Assistant({ embedded = false, recipeId, step }: { embedded?: boo
         ingredients: [], steps: [], tools: [], techniques: [], allergens: [], description: '', title: 'Receta del asistente', category: 'Internacional', difficulty: 1, servings: 4, prepMin: 15, cookMin: 0,
         ...(rec as Partial<Recipe>), id: uid(), mine: true, draft: true, sources: [{ name: 'Conversación con el asistente', note: 'Revisa cantidades y pasos antes de publicar.' }], verified: false, verifyNote: 'Generada por IA; sin revisar.', photo: null,
       }
-      upsertMine(r); nav(`/mis-recetas/${r.id}/editar`)
+      upsertMine(r); nav(`/app/mis-recetas/${r.id}/editar`)
     } catch (e) { setErr((e as Error).message) } finally { setBusy(false) }
   }
 
@@ -177,7 +177,7 @@ export function Assistant({ embedded = false, recipeId, step }: { embedded?: boo
               {busy ? <button type="button" className="btn" onClick={() => abort.current?.abort()}>Detener</button> : <button className="btn solid" type="submit" disabled={!ready || !input.trim()}>Enviar <IconArrow /></button>}
             </div>
           </form>
-          {!embedded && <p className="small muted">Ante dudas de seguridad alimentaria o alergias, contrasta siempre la respuesta con una fuente oficial. <Link className="link-u" to="/explorar">Volver a la biblioteca</Link></p>}
+          {!embedded && <p className="small muted">Ante dudas de seguridad alimentaria o alergias, contrasta siempre la respuesta con una fuente oficial. <Link className="link-u" to="/app/explorar">Volver a la biblioteca</Link></p>}
         </section>
       </div>
     </div>

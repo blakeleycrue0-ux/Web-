@@ -1,37 +1,48 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { brand } from '../brand'
-import { useEffect } from 'react'
+import { IconHome, IconCompass, IconBook, IconChat, IconTools, IconSearch, IconPlus } from './Icons'
 
 export const SECTIONS = [
-  { n: '01', label: 'Inicio', to: '/', end: true },
-  { n: '02', label: 'Explorar', to: '/explorar' },
-  { n: '03', label: 'Mis recetas', to: '/mis-recetas' },
-  { n: '04', label: 'Asistente', to: '/asistente' },
-  { n: '05', label: 'Herramientas', to: '/herramientas' },
+  { label: 'Inicio', to: '/app', end: true, Icon: IconHome },
+  { label: 'Explorar', to: '/app/explorar', Icon: IconCompass },
+  { label: 'Mis recetas', to: '/app/mis-recetas', Icon: IconBook },
+  { label: 'Asistente', to: '/app/asistente', Icon: IconChat },
+  { label: 'Herramientas', to: '/app/herramientas', Icon: IconTools },
 ]
+
+export function BrandMark({ className = '' }: { className?: string }) {
+  if (brand.logo) return <img className={className} src={brand.logo} alt={brand.name ?? ''} height={22} />
+  if (brand.name) return <span className={`brand-name ${className}`}>{brand.name}</span>
+  return null
+}
 
 export function Layout() {
   const { pathname } = useLocation()
+  const nav = useNavigate()
+  const [q, setQ] = useState('')
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const key = pathname.split('/').slice(0, 4).join('/')
   return (
     <div className="app">
       <header className="nav noprint">
-        <div className="slot">
-          {brand.logo ? <img src={brand.logo} alt={brand.name ?? ''} /> : brand.name ? <span className="name">{brand.name}</span> : null}
+        <div className="nav-in">
+          <Link to="/" className="nav-brand" aria-label="Página de presentación"><BrandMark /></Link>
+          <nav className="menu" aria-label="Secciones">
+            {SECTIONS.map((s) => (<NavLink key={s.to} to={s.to} end={s.end}>{s.label}</NavLink>))}
+          </nav>
+          <form className="nav-search" role="search" onSubmit={(e) => { e.preventDefault(); nav(`/app/explorar${q ? `?q=${encodeURIComponent(q)}` : ''}`) }}>
+            <IconSearch width={17} height={17} />
+            <label className="sr" htmlFor="nav-q">Buscar recetas</label>
+            <input id="nav-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar recetas" />
+          </form>
+          <Link to="/app/mis-recetas/nueva" className="btn solid nav-new"><IconPlus width={16} height={16} /><span>Nueva receta</span></Link>
         </div>
-        <nav className="menu" aria-label="Secciones">
-          {SECTIONS.map((s) => (
-            <NavLink key={s.to} to={s.to} end={s.end}>
-              <span className="n">{s.n}</span>{s.label}
-            </NavLink>
-          ))}
-        </nav>
       </header>
       <motion.main
-        key={pathname.split('/')[1] + (pathname.split('/')[2] ?? '')}
-        className="page" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: [0.23, 1, 0.32, 1] }}
+        key={key} className="page" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
       >
         <Outlet />
       </motion.main>
@@ -40,10 +51,8 @@ export function Layout() {
         <span>Las cantidades son orientativas. Respeta siempre las normas de seguridad alimentaria.</span>
       </footer>
       <nav className="tabs noprint" aria-label="Secciones">
-        {SECTIONS.map((s) => (
-          <NavLink key={s.to} to={s.to} end={s.end}>
-            <span className="n">{s.n}</span><span className="l">{s.label}</span>
-          </NavLink>
+        {SECTIONS.map(({ to, end, label, Icon }) => (
+          <NavLink key={to} to={to} end={end}><Icon width={22} height={22} /><span className="l">{label}</span></NavLink>
         ))}
       </nav>
     </div>

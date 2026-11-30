@@ -30,7 +30,7 @@ export function TechSheet() {
     return { i, gross, waste, net, price, cost, needsWeight: baseG == null }
   }) : []), [r, wOverride, wasteOverride, prices])
 
-  if (!r || !id) return <div className="empty"><p className="display" style={{ fontSize: 56 }}>Receta no encontrada</p><Link className="link" to="/explorar">Volver</Link></div>
+  if (!r || !id) return <div className="empty"><p className="display" style={{ fontSize: 56 }}>Receta no encontrada</p><Link className="link" to="/app/explorar">Volver</Link></div>
 
   const sv = servings ?? r.servings
   const sumGross = rows.reduce((a, x) => a + (x.gross ?? 0), 0)
@@ -49,7 +49,7 @@ export function TechSheet() {
   return (
     <div className="sheet-wrap">
       <div className="sheet-bar noprint">
-        <Link to={`/receta/${r.id}`} className="link">← Volver a la receta</Link>
+        <Link to={`/app/receta/${r.id}`} className="link">← Volver a la receta</Link>
         <span className="row wrap"><button className="btn" onClick={csv}>Exportar CSV</button><button className="btn solid" onClick={() => window.print()}>Imprimir / PDF</button></span>
       </div>
       <article className="sheet">

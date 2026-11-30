@@ -9,7 +9,7 @@ export const metaLine = (r: Recipe) =>
 
 export function Tile({ r, i, ratio = '4 / 5', big = false }: { r: Recipe; i?: number; ratio?: string; big?: boolean }) {
   return (
-    <Link to={`/receta/${r.id}`} className={`tile ${big ? 'big' : ''}`}>
+    <Link to={`/app/receta/${r.id}`} className={`tile ${big ? 'big' : ''}`}>
       <Photo recipe={r} ratio={ratio} sizes={big ? '40vw' : '25vw'} />
       <div className="tile-txt">
         <div className="spread">

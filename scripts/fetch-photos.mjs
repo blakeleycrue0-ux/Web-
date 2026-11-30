@@ -17,12 +17,13 @@ const UA = 'RecetarioBuilder/0.1 (open-source cooking app prototype)'
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d }
 const DELAY = Number(arg('--delay', 4)) * 1000
 const only = (arg('--only', '') || '').split(',').filter(Boolean)
-const photosFile = join(root, 'src/data/photos.json')
+const ING = process.argv.includes('--ingredients')
+const photosFile = join(root, ING ? 'src/data/landing-photos.json' : 'src/data/photos.json')
 const stateFile = join(root, '.photo-state.json')
-const outDir = join(root, 'public/photos'); mkdirSync(outDir, { recursive: true })
+const outDir = join(root, ING ? '.cache/ingredients' : 'public/photos'); mkdirSync(outDir, { recursive: true })
 
-const lib = JSON.parse(readFileSync(join(root, 'src/data/library.json'), 'utf8'))
-const sources = (await import(pathToFileURL(join(root, 'src/data/photo-sources.mjs')).href)).default
+const sources = (await import(pathToFileURL(join(root, ING ? 'src/data/ingredient-sources.mjs' : 'src/data/photo-sources.mjs')).href)).default
+const lib = ING ? Object.keys(sources).map((id) => ({ id })) : JSON.parse(readFileSync(join(root, 'src/data/library.json'), 'utf8'))
 const photos = existsSync(photosFile) ? JSON.parse(readFileSync(photosFile, 'utf8')) : {}
 const state = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { lead: {} }
 const save = () => { writeFileSync(photosFile, JSON.stringify(photos, null, 1)); writeFileSync(stateFile, JSON.stringify(state, null, 1)) }
@@ -94,15 +95,15 @@ async function meta(files) {
   const out = {}
   for (let i = 0; i < files.length; i += 40) {
     const chunk = files.slice(i, i + 40)
-    const u = new URL('https://commons.wikimedia.org/w/api.php')
+    const u = new URL('https://es.wikipedia.org/w/api.php') // sirve también los archivos de Commons (repositorio compartido)
     Object.entries({ action: 'query', format: 'json', titles: chunk.map((f) => `File:${f}`).join('|'), prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata' }).forEach(([k, v]) => u.searchParams.set(k, v))
     const j = await (await get(u.toString())).json()
     const norm = new Map((j.query?.normalized ?? []).map((n) => [n.to, n.from]))
     for (const p of Object.values(j.query?.pages ?? {})) {
       const ii = p.imageinfo?.[0]; if (!ii) continue
       const m = ii.extmetadata ?? {}
-      const name = p.title.replace(/^File:/, '')
-      const from = (norm.get(p.title) ?? p.title).replace(/^File:/, '')
+      const name = p.title.replace(/^[^:]+:/, '')
+      const from = (norm.get(p.title) ?? p.title).replace(/^[^:]+:/, '')
       const rec = { title: name, url: ii.url, w: ii.width, h: ii.height, mime: ii.mime, page: ii.descriptionurl, lic: strip(m.LicenseShortName?.value), artist: strip(m.Artist?.value) }
       out[from.replace(/ /g, '_')] = rec; out[name.replace(/ /g, '_')] = rec
     }

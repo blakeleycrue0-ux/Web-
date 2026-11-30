@@ -43,7 +43,7 @@ export function RecipePage() {
   if (!r) return (
     <div className="empty" style={{ paddingTop: 96 }}>
       <p className="display" style={{ fontSize: 'clamp(40px,6vw,88px)' }}>Receta no encontrada</p>
-      <p className="muted">Puede haberse eliminado. <Link className="link" to="/explorar">Volver a la biblioteca</Link></p>
+      <p className="muted">Puede haberse eliminado. <Link className="link" to="/app/explorar">Volver a la biblioteca</Link></p>
     </div>
   )
 
@@ -54,7 +54,7 @@ export function RecipePage() {
   const duplicate = () => {
     const copy: Recipe = { ...structuredClone(r), id: uid(), title: `${r.title} (copia)`, mine: true, draft: false, history: [] }
     upsertMine(copy)
-    nav(`/mis-recetas/${copy.id}/editar`)
+    nav(`/app/mis-recetas/${copy.id}/editar`)
   }
   const share = async () => {
     const text = `${r.title} — ${fmtDuration(totalMin(r))}, ${r.servings} raciones\n\n${r.ingredients.map((i) => { const q = formatQty(i.q, i.u); return `· ${q.qty} ${q.unit} ${i.name}`.replace(/\s+/g, ' ') }).join('\n')}`
@@ -73,7 +73,7 @@ export function RecipePage() {
       <div className="rc-body">
         <header className="rc-head">
           <div className="spread rise">
-            <Link to={`/explorar?cat=${encodeURIComponent(r.category)}`} className="kicker accent">{r.category}</Link>
+            <Link to={`/app/explorar?cat=${encodeURIComponent(r.category)}`} className="kicker accent">{r.category}</Link>
             <span className="kicker muted">{r.region ?? ''}</span>
           </div>
           <h1 className="display rc-title rise" style={{ ['--i' as string]: 1 }}>{r.title}</h1>
@@ -89,7 +89,7 @@ export function RecipePage() {
         </dl>
 
         <div className="rc-actions noprint">
-          <Link to={`/cocinar/${r.id}`} className="btn solid"><IconFlame /> Empezar a cocinar</Link>
+          <Link to={`/app/cocinar/${r.id}`} className="btn solid"><IconFlame /> Empezar a cocinar</Link>
           <button className="btn" onClick={() => toggleSaved(r.id)} aria-pressed={isSaved}>{isSaved ? <IconCheck /> : <IconPlus />} {isSaved ? 'En mi recetario' : 'Guardar'}</button>
           <button className="btn" onClick={() => toggleFavorite(r.id)} aria-pressed={isFav}><IconHeart on={isFav} /> {isFav ? 'Favorita' : 'Favorita'}</button>
           <div className="menu-wrap">
@@ -112,10 +112,10 @@ export function RecipePage() {
           <button className="btn quiet" onClick={duplicate}><IconCopy /> Duplicar</button>
           <button className="btn quiet" onClick={share}><IconShare /> Compartir</button>
           <button className="btn quiet" onClick={() => window.print()}><IconPrint /> Imprimir</button>
-          <Link className="btn quiet" to={`/ficha/${r.id}`}>Ficha técnica</Link>
-          <Link className="btn quiet" to={`/asistente?receta=${r.id}`}><IconSpark /> Preguntar al asistente</Link>
-          {r.mine && <Link className="btn quiet" to={`/mis-recetas/${r.id}/editar`}><IconEdit /> Editar</Link>}
-          {r.mine && <button className="btn quiet" onClick={() => { if (confirm('¿Eliminar esta receta?')) { deleteMine(r.id); nav('/mis-recetas') } }}><IconTrash /> Eliminar</button>}
+          <Link className="btn quiet" to={`/app/ficha/${r.id}`}>Ficha técnica</Link>
+          <Link className="btn quiet" to={`/app/asistente?receta=${r.id}`}><IconSpark /> Preguntar al asistente</Link>
+          {r.mine && <Link className="btn quiet" to={`/app/mis-recetas/${r.id}/editar`}><IconEdit /> Editar</Link>}
+          {r.mine && <button className="btn quiet" onClick={() => { if (confirm('¿Eliminar esta receta?')) { deleteMine(r.id); nav('/app/mis-recetas') } }}><IconTrash /> Eliminar</button>}
         </div>
         <p className="small accent" role="status" style={{ minHeight: 20 }}>{msg}</p>
 
@@ -178,7 +178,7 @@ export function RecipePage() {
           <div className="rc-sec-head"><h2 className="kicker"><span className="accent num">03</span>&nbsp; Detalles técnicos</h2></div>
           <dl className="facts">
             {r.tools.length > 0 && <div><dt>Utensilios</dt><dd>{r.tools.join(' · ')}</dd></div>}
-            {r.techniques.length > 0 && <div><dt>Técnicas</dt><dd>{r.techniques.map((t, k) => <span key={t}>{k > 0 && ' · '}<Link to={`/explorar?tec=${encodeURIComponent(t)}`} className="link-u">{t}</Link></span>)}</dd></div>}
+            {r.techniques.length > 0 && <div><dt>Técnicas</dt><dd>{r.techniques.map((t, k) => <span key={t}>{k > 0 && ' · '}<Link to={`/app/explorar?tec=${encodeURIComponent(t)}`} className="link-u">{t}</Link></span>)}</dd></div>}
             <div><dt>Alérgenos</dt><dd>{r.allergens.length ? r.allergens.join(' · ') : 'Ninguno de los 14 principales en la receta base'}</dd></div>
             {r.notes && <div><dt>Observaciones</dt><dd>{r.notes}</dd></div>}
             {r.storage && <div><dt>Conservación</dt><dd>{r.storage}</dd></div>}

@@ -6,3 +6,4 @@ dist
 shots
 *.log
 .photo-state.json
+.cache

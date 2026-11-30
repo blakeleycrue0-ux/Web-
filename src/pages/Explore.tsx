@@ -159,13 +159,13 @@ export function Explore() {
           {results.length === 0 ? (
             <div className="empty">
               <p className="display" style={{ fontSize: 'clamp(32px,4vw,56px)' }}>Nada con esos criterios.</p>
-              <p className="muted">Prueba con menos filtros o con otra palabra. También puedes <Link to={`/asistente?q=${encodeURIComponent(f.q || 'Recomiéndame una receta')}`} className="link">preguntar al asistente</Link>.</p>
+              <p className="muted">Prueba con menos filtros o con otra palabra. También puedes <Link to={`/app/asistente?q=${encodeURIComponent(f.q || 'Recomiéndame una receta')}`} className="link">preguntar al asistente</Link>.</p>
             </div>
           ) : (
             <ul className="ex-grid">
               {results.slice(0, shown).map((r, i) => (
                 <li key={r.id} className="ex-item">
-                  <Link to={`/receta/${r.id}`} className="ex-link">
+                  <Link to={`/app/receta/${r.id}`} className="ex-link">
                     <Photo recipe={r} ratio="1 / 1" sizes="25vw" />
                   </Link>
                   <div className="ex-meta">
@@ -173,7 +173,7 @@ export function Explore() {
                       <span className="kicker accent num">{String(i + 1).padStart(2, '0')}</span>
                       <span className="kicker muted">{r.category}</span>
                     </div>
-                    <Link to={`/receta/${r.id}`}><h3 className="tile-title">{r.title}</h3></Link>
+                    <Link to={`/app/receta/${r.id}`}><h3 className="tile-title">{r.title}</h3></Link>
                     <div className="spread">
                       <span className="small muted num">{fmtDuration(totalMin(r))} · {DIFFICULTY_LABEL[r.difficulty]}</span>
                       <span className="row" style={{ gap: 2 }}>

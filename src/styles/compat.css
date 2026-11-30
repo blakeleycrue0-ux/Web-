@@ -1,0 +1,24 @@
+/* Ajustes de transición: las pantallas aún no rediseñadas heredan la nueva base
+   (Geist, tamaños normales). Se rehacen una a una tras la aprobación visual. */
+.ex-head { padding: 28px 0 16px; }
+.ex-title { font-size: clamp(30px, 3.4vw, 44px); margin: 6px 0 14px; }
+.ex-search .input { font-family: var(--sans); font-size: 18px; font-style: normal; }
+.tool-title { font-size: clamp(26px, 3vw, 36px); }
+.rc-title { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; }
+.rc-desc { font-size: 17px; }
+.sheet-title { font-size: clamp(30px, 3.6vw, 46px); }
+.ed-h { font-size: clamp(24px, 2.6vw, 32px); font-weight: 650; }
+.as-hello { font-size: clamp(28px, 3.2vw, 40px); max-width: 22ch; }
+.as-msg.assistant .as-body { font-family: var(--sans); font-size: 17px; line-height: 1.55; }
+.as-idea { font-family: var(--sans); font-style: normal; font-size: 17px; }
+.rrow-t { font-size: clamp(19px, 2vw, 24px); font-weight: 600; }
+.col-name .display { font-size: clamp(22px, 2.4vw, 30px); }
+.step-n { font-size: clamp(28px, 3vw, 40px); font-style: normal; font-weight: 650; line-height: 1; }
+.step { grid-template-columns: clamp(48px, 6vw, 72px) 1fr; }
+.tile-title, .mini-t { font-family: var(--sans); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; line-height: 1.2; }
+.tabbtn, .ed-i, .kicker { letter-spacing: 0.04em; }
+.btn.sm { font-size: 14px; }
+.ti[aria-current='page'] { font-family: var(--sans); font-style: normal; font-size: 18px; font-weight: 650; }
+.cook-title { font-size: clamp(30px, 3.6vw, 52px); }
+.rc-photo { border-radius: var(--r); overflow: hidden; }
+.rc-photo .photo { border-radius: 0; }

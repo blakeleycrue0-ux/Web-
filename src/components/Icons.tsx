@@ -21,3 +21,8 @@ export const IconTimer = (p: SVGProps<SVGSVGElement>) => (<svg {...base} {...p}>
 export const IconSpark = (p: SVGProps<SVGSVGElement>) => (<svg {...base} {...p}><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18" strokeWidth={1} /></svg>)
 export const IconMic = (p: SVGProps<SVGSVGElement>) => (<svg {...base} {...p}><rect x="9" y="3" width="6" height="11" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg>)
 export const IconImage = (p: SVGProps<SVGSVGElement>) => (<svg {...base} {...p}><rect x="3.5" y="4.5" width="17" height="15" /><path d="m3.5 16 5-5 4 4 3-3 5 5M9 9.5h.01" /></svg>)
+export const IconHome = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5Z" /></svg>)
+export const IconCompass = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2 5-5 2 2-5Z" /></svg>)
+export const IconBook = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3Z M5 17a3 3 0 0 1 3-3h10" /></svg>)
+export const IconChat = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4.5 5.5h15v10h-8l-4.5 4v-4h-2.5Z" /></svg>)
+export const IconTools = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8M8 13h5M8 17h2" /></svg>)

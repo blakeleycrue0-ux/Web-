@@ -13,9 +13,8 @@ export function Photo({ recipe, ratio = '4 / 5', className = '', priority = fals
           loading={priority ? 'eager' : 'lazy'} decoding="async" sizes={sizes}
         />
       ) : (
-        <div className="plate" aria-label={recipe.title} role="img">
-          <span className="kicker accent num">{String(idx).padStart(2, '0')}</span>
-          <span className="t" aria-hidden="true">{recipe.title.trim().charAt(0).toUpperCase()}</span>
+        <div className="plate" aria-label={`${recipe.title}: fotografía pendiente`} role="img">
+          <span className="t">Fotografía pendiente</span>
         </div>
       )}
     </div>

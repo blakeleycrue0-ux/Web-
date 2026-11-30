@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { Landing } from './pages/Landing'
 import { Home } from './pages/Home'
 import { Explore } from './pages/Explore'
 import { RecipePage } from './pages/RecipePage'
@@ -13,8 +14,11 @@ import { TechSheet } from './pages/TechSheet'
 export function App() {
   return (
     <Routes>
-      <Route path="/cocinar/:id" element={<CookMode />} />
-      <Route element={<Layout />}>
+      {/* Presentación pública */}
+      <Route path="/" element={<Landing />} />
+      {/* Aplicación */}
+      <Route path="/app/cocinar/:id" element={<CookMode />} />
+      <Route path="/app" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="explorar" element={<Explore />} />
         <Route path="receta/:id" element={<RecipePage />} />
@@ -26,6 +30,7 @@ export function App() {
         <Route path="ficha/:id" element={<TechSheet />} />
         <Route path="*" element={<Home />} />
       </Route>
+      <Route path="*" element={<Landing />} />
     </Routes>
   )
 }
