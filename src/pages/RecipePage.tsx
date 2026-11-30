@@ -194,7 +194,7 @@ export function RecipePage() {
           </dl>
           {r.photo && (
             <p className="small muted credit">
-              Fotografía: {r.photo.credit} · {r.photo.license} · <a className="link-u" href={r.photo.sourceUrl} target="_blank" rel="noreferrer noopener">Wikimedia Commons</a>
+              {r.photo.generated ? 'Fotografía generada con IA para esta receta; no es una foto real del plato.' : <>Fotografía: {r.photo.credit} · {r.photo.license} · <a className="link-u" href={r.photo.sourceUrl} target="_blank" rel="noreferrer noopener">Wikimedia Commons</a></>}
             </p>
           )}
         </section>

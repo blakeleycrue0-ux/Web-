@@ -26,3 +26,5 @@ export const IconCompass = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strok
 export const IconBook = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3Z M5 17a3 3 0 0 1 3-3h10" /></svg>)
 export const IconChat = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4.5 5.5h15v10h-8l-4.5 4v-4h-2.5Z" /></svg>)
 export const IconTools = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8M8 13h5M8 17h2" /></svg>)
+export const IconSun = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" {...p}><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" /></svg>)
+export const IconMoon = (p: SVGProps<SVGSVGElement>) => (<svg {...base} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>)

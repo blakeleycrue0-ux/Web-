@@ -35,7 +35,7 @@ export default [
     'Pochar|Derrite la mantequilla a fuego medio y pocha la cebolla 8 minutos sin que tome color.|8',
     'Tostar la harina|Añade la harina y cocina 2 minutos removiendo para eliminar el sabor a crudo.|2',
     'Incorporar la leche|Vierte la leche templada poco a poco removiendo con varillas para evitar grumos. Cuece 12-15 minutos hasta que se despegue de las paredes.|14',
-    'Añadir el jamón|Fuera del fuego incorpora el jamón, la nuez moscada y rectifica de sal con cuidado, porque el jamón ya sala.',
+    'Añadir el jamón|Fuera del fuego incorpora el jamón, la nuez moscada y rectifica de sal con cuidado, porque el jamón ya sala.|',
     'Enfriar|Extiende la masa en una fuente, cubre con film en contacto y refrigera al menos 4 horas.|240',
     'Formar y rebozar|Forma bolitas o cilindros con dos cucharas, pásalas por huevo batido y pan rallado. Repite con huevo y pan para un rebozado doble si quieres más crujiente.',
     'Freír|Fríe en aceite a 180 °C en tandas pequeñas hasta que estén doradas, 1-2 minutos. Escurre sobre papel absorbente.|2|180',

@@ -29,6 +29,8 @@ export interface Step {
   temp?: { c: number; label?: string }
   /** índices en recipe.ingredients usados en este paso */
   uses?: number[]
+  /** fotografía del propio paso (ruta bajo /photos); solo si corresponde a esa elaboración */
+  photo?: string
 }
 
 export interface Photo {
@@ -36,6 +38,8 @@ export interface Photo {
   credit: string
   license: string
   sourceUrl: string
+  /** true = imagen generada con IA (no es una fotografía real) */
+  generated?: boolean
 }
 
 export interface SourceRef {

@@ -13,7 +13,7 @@ import { IconPlus, IconCopy, IconEdit, IconTrash, IconHeart, IconClose } from '.
 
 type Tab = 'todas' | 'mias' | 'guardadas' | 'favoritas' | 'colecciones'
 const TABS: { id: Tab; label: string }[] = [
-  { id: 'todas', label: 'Todo' }, { id: 'mias', label: 'Escritas por mí' }, { id: 'guardadas', label: 'Guardadas' },
+  { id: 'todas', label: 'Todas' }, { id: 'mias', label: 'Escritas por mí' }, { id: 'guardadas', label: 'Guardadas' },
   { id: 'favoritas', label: 'Favoritas' }, { id: 'colecciones', label: 'Colecciones' },
 ]
 
@@ -62,10 +62,10 @@ export function MyRecipes() {
     <div className="mine">
       <header className="ex-head">
         <div className="spread">
-          <span className="kicker accent num">03</span>
+          <span className="kicker muted">Recetario personal</span>
           <span className="kicker muted num">{mine.length} escritas · {saved.length} guardadas · {favorites.length} favoritas</span>
         </div>
-        <h1 className="display ex-title">Mis recetas</h1>
+        <h1 className="display ex-title">Recetario</h1>
         <div className="row wrap" style={{ marginTop: 8 }}>
           <Link to="/app/mis-recetas/nueva" className="btn solid"><IconPlus /> Nueva receta</Link>
           <button className="btn" onClick={doExport}>Exportar recetario</button>
@@ -78,7 +78,7 @@ export function MyRecipes() {
       <div className="tabbar bb bt" role="tablist">
         {TABS.map((t, i) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} className="tabbtn" onClick={() => setTab(t.id)}>
-            <span className="num accent">{String(i + 1).padStart(2, '0')}</span> {t.label}
+            {t.label}
           </button>
         ))}
       </div>
@@ -113,33 +113,30 @@ export function MyRecipes() {
           <div className="row wrap" style={{ marginTop: 16 }}><Link className="btn" to="/app/explorar">Explorar la biblioteca</Link><Link className="btn solid" to="/app/mis-recetas/nueva">Nueva receta</Link></div>
         </div>
       ) : (
-        <ol className="rows">
-          {list.map((r, i) => (
-            <li key={r.id} className="rrow">
-              <span className="kicker accent num rrow-n">{String(i + 1).padStart(2, '0')}</span>
-              <Link to={`/app/receta/${r.id}`} className="rrow-ph"><Photo recipe={r} ratio="1 / 1" /></Link>
-              <div className="rrow-main">
-                <Link to={`/app/receta/${r.id}`}><h3 className="display rrow-t">{r.title}</h3></Link>
-                <p className="small muted num">
-                  {r.category} · {fmtDuration(totalMin(r))} · {DIFFICULTY_LABEL[r.difficulty]}{r.draft ? ' · BORRADOR' : ''}{r.mine ? '' : ' · biblioteca'}
-                </p>
-              </div>
-              <div className="rrow-act">
-                {tab === 'colecciones' && cid && <button className="btn icon sm quiet" aria-label="Quitar de la colección" onClick={() => toggleInCollection(cid, r.id)}><IconClose /></button>}
-                <button className="btn icon sm quiet" aria-label="Favorita" aria-pressed={favorites.includes(r.id)} onClick={() => toggleFavorite(r.id)}><IconHeart on={favorites.includes(r.id)} /></button>
+        <ul className="rgrid">
+          {list.map((r) => (
+            <li key={r.id} className="mcard">
+              <Link to={`/app/receta/${r.id}`} className="mcard-ph" aria-label={r.title}>
+                <Photo recipe={r} ratio="4 / 3" />
+                <span className="mcard-shade" />
+                <span className="mcard-info"><b>{r.title}</b><span className="num">{fmtDuration(totalMin(r))} · {DIFFICULTY_LABEL[r.difficulty]}{r.draft ? ' · Borrador' : ''}</span></span>
+              </Link>
+              <button className="mcard-fav" aria-label={favorites.includes(r.id) ? 'Quitar de favoritos' : 'Añadir a favoritos'} aria-pressed={favorites.includes(r.id)} onClick={() => toggleFavorite(r.id)}><IconHeart on={favorites.includes(r.id)} width={18} height={18} /></button>
+              <div className="mcard-act">
+                {tab === 'colecciones' && cid && <button className="btn sm quiet" onClick={() => toggleInCollection(cid, r.id)}>Quitar de la colección</button>}
                 <button className="btn icon sm quiet" aria-label="Duplicar" onClick={() => duplicate(r)}><IconCopy /></button>
                 {r.mine ? (
                   <>
                     <Link className="btn icon sm quiet" aria-label="Editar" to={`/app/mis-recetas/${r.id}/editar`}><IconEdit /></Link>
                     <button className="btn icon sm quiet" aria-label="Eliminar" onClick={() => { if (confirm(`¿Eliminar "${r.title}"?`)) deleteMine(r.id) }}><IconTrash /></button>
                   </>
-                ) : saved.some((s) => s.id === r.id) ? (
+                ) : saved.some((x) => x.id === r.id) ? (
                   <button className="btn sm quiet" onClick={() => toggleSaved(r.id)}>Quitar</button>
                 ) : null}
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       )}
     </div>
   )

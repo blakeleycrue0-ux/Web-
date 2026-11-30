@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { brand } from '../brand'
-import { IconHome, IconCompass, IconBook, IconChat, IconTools, IconSearch, IconPlus } from './Icons'
+import { IconSun, IconMoon, IconHome, IconCompass, IconBook, IconChat, IconTools, IconSearch, IconPlus } from './Icons'
 
 export const SECTIONS = [
   { label: 'Inicio', to: '/app', end: true, Icon: IconHome },
@@ -22,6 +22,8 @@ export function Layout() {
   const { pathname } = useLocation()
   const nav = useNavigate()
   const [q, setQ] = useState('')
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const toggleTheme = () => { const n = !dark; setDark(n); document.documentElement.dataset.theme = n ? 'dark' : 'light'; try { localStorage.setItem('theme', n ? 'dark' : 'light') } catch { /* sin almacenamiento */ } }
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   const key = pathname.split('/').slice(0, 4).join('/')
   return (
@@ -37,6 +39,7 @@ export function Layout() {
             <label className="sr" htmlFor="nav-q">Buscar recetas</label>
             <input id="nav-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar recetas" />
           </form>
+          <button className="btn icon quiet nav-theme" onClick={toggleTheme} aria-label={dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'} aria-pressed={dark}>{dark ? <IconSun width={18} height={18} /> : <IconMoon width={18} height={18} />}</button>
           <Link to="/app/mis-recetas/nueva" className="btn solid nav-new"><IconPlus width={16} height={16} /><span>Nueva receta</span></Link>
         </div>
       </header>

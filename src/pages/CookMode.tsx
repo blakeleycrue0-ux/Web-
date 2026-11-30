@@ -123,7 +123,8 @@ export function CookMode() {
 
       <main className="ck-main">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={step} className="ck-step" initial={{ opacity: 0, x: dir * 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -28 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}>
+          <motion.div key={step} className={`ck-step ${cur?.photo ? 'has-photo' : ''}`} initial={{ opacity: 0, x: dir * 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -28 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}>
+            {cur?.photo && (<figure className="ck-photo"><img src={`${import.meta.env.BASE_URL}photos/${cur.photo}`} alt={`${cur.title}: ${r.title}`} /></figure>)}
             <section className="ck-col ck-instr">
               <p className="ck-kicker"><span className="num">{step + 1}</span> Paso</p>
               <h1 className="ck-h">{cur?.title}</h1>

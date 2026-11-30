@@ -12,6 +12,8 @@
   --line-strong: #111111;
   --accent: #E4572E;
   --tint: #F1EEE8;
+  --surface: #FFFFFF;
+  --surface-a: rgba(255,255,255,.96);
 
   --sans: 'Geist Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: var(--sans);
@@ -141,5 +143,15 @@ a:hover .photo img, .photo.zoom:hover img { transform: scale(1.03); }
 
 @media print {
   .nav, .tabs, .noprint { display: none !important; }
-  body { background: #fff; }
+  body { background: var(--surface); }
 }
+
+/* ---------- tema oscuro (opcional, lo elige la persona) ---------- */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0D0D0F; --warm: #17171A; --paper: #17171A; --ink: #F3EFE8; --ink-2: #CFCAC1; --muted: #A09B92;
+  --line: #2B2B30; --line-strong: #F3EFE8; --accent: #FF7A33; --tint: #1D1D21; --surface: #131316; --surface-a: rgba(13,13,15,.96);
+}
+html[data-theme='dark'] .plate { background: repeating-linear-gradient(135deg, #1B1B1F 0 10px, #19191C 10px 20px); }
+html[data-theme='dark'] .plate .t { background: rgba(255,255,255,.08); color: var(--muted); }
+html[data-theme='dark'] .btn.solid { background: var(--ink); color: #0D0D0F; border-color: var(--ink); } html[data-theme='dark'] .btn.solid:hover { background: var(--accent); border-color: var(--accent); color: #0D0D0F; }

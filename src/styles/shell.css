@@ -1,5 +1,5 @@
 /* ---------- navegación de la aplicación ---------- */
-.nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: 0; z-index: 40; background: var(--surface-a); border-bottom: 1px solid var(--line); }
 .nav-in { max-width: var(--max); margin: 0 auto; height: var(--nav-h); padding: 0 var(--gutter); display: flex; align-items: center; gap: 28px; }
 .nav-brand { display: flex; align-items: center; min-width: 0; }
 .nav-brand:empty { display: none; }
@@ -12,9 +12,10 @@
 .nav-search { margin-left: auto; position: relative; display: flex; align-items: center; width: min(320px, 28vw); }
 .nav-search svg { position: absolute; left: 14px; color: var(--muted); pointer-events: none; }
 .nav-search input { width: 100%; height: 42px; padding: 0 14px 0 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--warm); font-size: 15px; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
-.nav-search input:focus { outline: 0; border-color: var(--ink); background: #fff; }
+.nav-search input:focus { outline: 0; border-color: var(--ink); background: var(--surface); }
 .nav-search input::-webkit-search-cancel-button { display: none; }
 .nav-new { min-height: 42px; padding: 0 18px; }
+.nav-theme { width: 42px; min-height: 42px; border-color: var(--line); }
 .tabs { display: none; }
 .page { padding-top: 0; }
 
@@ -27,7 +28,7 @@
   .tabs {
     display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-    background: rgba(255,255,255,.97); border-top: 1px solid var(--line);
+    background: var(--surface-a); border-top: 1px solid var(--line);
   }
   .tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); min-width: 0; transition: color 160ms var(--ease); }
   .tabs a .l { font-size: 11.5px; font-weight: 550; white-space: nowrap; }

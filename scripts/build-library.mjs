@@ -58,10 +58,11 @@ function autoUses(ings, text) {
 
 function parseSteps(lines, ings) {
   return lines.map((l) => {
-    const [title, text, timer, temp] = l.split('|').map((x) => x.trim())
+    const [title, text, timer, temp, photo] = l.split('|').map((x) => x.trim())
     const s = { title, text }
     if (timer) s.timer = Math.round(Number(timer) * 60)
     if (temp) s.temp = { c: Number(temp) }
+    if (photo) s.photo = photo
     const uses = autoUses(ings, `${title} ${text}`)
     if (uses.length) s.uses = uses
     return s
