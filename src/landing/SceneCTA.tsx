@@ -28,7 +28,7 @@ export function SceneCTA() {
   const veil = useTransform(p, (v) => (reduce ? 1 : seg(v, 0.5, 0.85)))
   const veilY = useTransform(veil, (v) => (1 - v) * 24)
   return (
-    <section ref={ref} className="ld-scene" style={{ height: mobile ? '220svh' : '240svh' }} aria-label="Empezar">
+    <section ref={ref} id="cta-scene" className="ld-scene" style={{ height: mobile ? '220svh' : '240svh' }} aria-label="Empezar">
       <div className="ld-pin ld-cta">
         <div className="ld-mosaic">
           {reduce ? rs.map((r, i) => <div key={r.id} className={`ld-mt m${i}`} style={{ gridColumn: POS[i][0] + 1, gridRow: POS[i][1] + 1 }}><Photo recipe={r} ratio="1 / 1" /></div>) : rs.map((r, i) => <MTile key={r.id} r={r} i={i} p={p} mobile={mobile} />)}
